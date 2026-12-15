@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000031",
+      "name": "Sikat gigi travel",
+      "description": "Hadiah untuk dibawa saat bepergian.",
+      "imageKey": "companies/00000000-0000-4000-8000-000000000001/crm_content/00000000-0000-4000-8000-000000000131.jpg",
+      "pointCost": 150,
+      "stock": 45,
+      "isActive": true,
+      "sort": 0,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000032",
+      "name": "Kotak sikat gigi",
+      "description": null,
+      "imageKey": null,
+      "pointCost": 230,
+      "stock": 8,
+      "isActive": true,
+      "sort": 1,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000033",
+      "name": "Tas perawatan gigi",
+      "description": null,
+      "imageKey": null,
+      "pointCost": 250,
+      "stock": 0,
+      "isActive": true,
+      "sort": 2,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "total": 3
+  }
+}

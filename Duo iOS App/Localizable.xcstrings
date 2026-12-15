@@ -1,0 +1,433 @@
+{
+  "sourceLanguage" : "id",
+  "strings" : {
+    "%lld dari 3" : {
+
+    },
+    "%lld poin" : {
+
+    },
+    "%lld poin menuju %@" : {
+      "localizations" : {
+        "id" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld poin menuju %2$@"
+          }
+        }
+      }
+    },
+    "%lld poin seumur hidup" : {
+
+    },
+    "Agustus 2026" : {
+
+    },
+    "Ajak teman" : {
+
+    },
+    "Aktivitas poin" : {
+
+    },
+    "Akun" : {
+
+    },
+    "Akun dan profil dihapus dari demo. Rekam pasien tetap tersimpan di klinik." : {
+
+    },
+    "Artikel" : {
+
+    },
+    "Batalkan janji" : {
+
+    },
+    "Batalkan janji ini?" : {
+
+    },
+    "Batas tiga janji aktif tercapai." : {
+
+    },
+    "Belum ada aktivitas" : {
+
+    },
+    "Belum ada cabang yang menerima permintaan janji." : {
+
+    },
+    "Belum ada janji mendatang" : {
+
+    },
+    "Belum ada janji sebelumnya" : {
+
+    },
+    "Belum ada klaim" : {
+
+    },
+    "Belum ada kontak untuk pilihan ini." : {
+
+    },
+    "Belum ada notifikasi" : {
+
+    },
+    "Belum ada riwayat" : {
+
+    },
+    "Belum dibaca" : {
+
+    },
+    "Belum dibayar" : {
+
+    },
+    "Beranda" : {
+
+    },
+    "Bintaro" : {
+
+    },
+    "Buat janji" : {
+
+    },
+    "Cabang" : {
+
+    },
+    "Cari layanan atau klinik" : {
+
+    },
+    "Cek jam buka cabang sebelum berkunjung." : {
+
+    },
+    "Coba lagi" : {
+
+    },
+    "Data demo hanya digunakan di perangkat ini. Gunakan identitas fiktif untuk simulasi." : {
+
+    },
+    "Detail janji" : {
+
+    },
+    "Detail kunjungan" : {
+
+    },
+    "Detail tagihan" : {
+
+    },
+    "DEWI25" : {
+
+    },
+    "Dibaca" : {
+
+    },
+    "Dibatalkan" : {
+
+    },
+    "Dibayar sebagian" : {
+
+    },
+    "Diklaim" : {
+
+    },
+    "Diskon" : {
+
+    },
+    "Dokter" : {
+
+    },
+    "Dokter gigi umum" : {
+
+    },
+    "duo" : {
+
+    },
+    "Email demo" : {
+
+    },
+    "Gagal memuat data" : {
+
+    },
+    "Gunakan kode demo 123456." : {
+
+    },
+    "Gunakan NIK fiktif untuk mencocokkan identitas dengan data pasien klinik." : {
+
+    },
+    "Hadiah" : {
+
+    },
+    "Hapus" : {
+
+    },
+    "Hapus akun dan profil?" : {
+
+    },
+    "Hapus akun demo" : {
+
+    },
+    "Hapus anggota keluarga?" : {
+
+    },
+    "Hubungan" : {
+
+    },
+    "Hubungi klinik" : {
+
+    },
+    "Hubungi klinik untuk membatalkan janji ini" : {
+
+    },
+    "Hubungi via WhatsApp" : {
+
+    },
+    "Hubungkan data pasien" : {
+
+    },
+    "Informasi jam layanan" : {
+
+    },
+    "Jadwal tidak tersedia. Pilih waktu lain." : {
+
+    },
+    "Janji" : {
+
+    },
+    "Janji berikutnya" : {
+
+    },
+    "Jelajahi klinik" : {
+
+    },
+    "Kelola keluarga" : {
+
+    },
+    "Keluar" : {
+
+    },
+    "Keluarga" : {
+
+    },
+    "Keluhan" : {
+
+    },
+    "Keluhan (opsional)" : {
+
+    },
+    "Kemang" : {
+
+    },
+    "Kembali" : {
+
+    },
+    "Kirim permintaan" : {
+
+    },
+    "Kirim ulang" : {
+
+    },
+    "Kirim ulang dalam %lld detik" : {
+
+    },
+    "Klaim hadiah · 17 Nov 2026" : {
+
+    },
+    "Klinik" : {
+
+    },
+    "Klinik akan mengonfirmasi jadwal Anda." : {
+
+    },
+    "Klinik tutup" : {
+
+    },
+    "Kode demo untuk p•••@example.com: 123456" : {
+
+    },
+    "Kode verifikasi" : {
+
+    },
+    "Kontak" : {
+
+    },
+    "Kunjungan" : {
+
+    },
+    "Kurang %lld poin" : {
+
+    },
+    "Langkah pemesanan" : {
+
+    },
+    "Lanjut" : {
+
+    },
+    "Lihat hadiah" : {
+
+    },
+    "Lihat janji" : {
+
+    },
+    "Lihat semua" : {
+
+    },
+    "Lunas" : {
+
+    },
+    "Masuk" : {
+
+    },
+    "Masuk dengan email" : {
+
+    },
+    "Masuk untuk melanjutkan" : {
+
+    },
+    "Mendatang" : {
+
+    },
+    "Menunggu verifikasi klinik" : {
+
+    },
+    "Nama" : {
+
+    },
+    "NIK demo" : {
+
+    },
+    "Notifikasi" : {
+
+    },
+    "Notifikasi, %lld belum dibaca" : {
+
+    },
+    "Pasien · Langkah %lld dari 3" : {
+
+    },
+    "Pembayaran" : {
+
+    },
+    "Perawatan" : {
+
+    },
+    "Permintaan dikirim" : {
+
+    },
+    "Pilih jadwal" : {
+
+    },
+    "Pilih klinik dan dokter" : {
+
+    },
+    "Pilih profil" : {
+
+    },
+    "Poin" : {
+
+    },
+    "Poin & hadiah" : {
+
+    },
+    "Poin diberikan setelah teman menghubungkan profil sendiri dan melunasi tagihan pertama." : {
+
+    },
+    "Pratinjau WhatsApp · Pesan belum dikirim" : {
+
+    },
+    "Privasi" : {
+
+    },
+    "Rekam pasien tetap tersimpan di klinik." : {
+
+    },
+    "Rincian" : {
+
+    },
+    "Riwayat" : {
+
+    },
+    "Riwayat klaim" : {
+
+    },
+    "Saldo tersedia" : {
+
+    },
+    "Salin kode" : {
+
+    },
+    "Saya menyetujui penggunaan data demo" : {
+
+    },
+    "Sebelumnya" : {
+
+    },
+    "Semua klinik" : {
+
+    },
+    "Senin–Jumat · 09.00–17.00 WIB" : {
+
+    },
+    "September 2026" : {
+
+    },
+    "Simpan" : {
+
+    },
+    "Simulasi" : {
+
+    },
+    "Sisa tagihan" : {
+
+    },
+    "Status: Menunggu" : {
+
+    },
+    "Stok habis" : {
+
+    },
+    "Stok tersedia: %lld" : {
+
+    },
+    "Tagihan" : {
+
+    },
+    "Tagihan lunas · 28 Agu 2026" : {
+
+    },
+    "Tambah anggota" : {
+
+    },
+    "Tandai semua dibaca" : {
+
+    },
+    "Tanggal" : {
+
+    },
+    "Tanggal lahir" : {
+
+    },
+    "Tidak ada jadwal tersedia" : {
+
+    },
+    "Tingkat %@" : {
+
+    },
+    "Tinjau permintaan" : {
+
+    },
+    "Total" : {
+
+    },
+    "Tunjukkan hadiah ini kepada petugas klinik" : {
+
+    },
+    "Tutup" : {
+
+    },
+    "Verifikasi" : {
+
+    },
+    "Video" : {
+
+    },
+    "Waktu tersedia" : {
+
+    }
+  },
+  "version" : "1.0"
+}

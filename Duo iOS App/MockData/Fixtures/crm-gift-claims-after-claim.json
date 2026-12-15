@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000040",
+      "clinic": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Kemang"
+      },
+      "patient": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "name": "Dewi Lestari",
+        "mrCode": "KMNG-000412"
+      },
+      "gift": {
+        "id": "00000000-0000-4000-8000-000000000031",
+        "name": "Sikat gigi travel"
+      },
+      "qty": 1,
+      "unitPoints": 150,
+      "totalPoints": 150,
+      "status": "CLAIMED",
+      "claimedAt": "2026-11-17T01:35:00.000Z",
+      "claimedBy": {
+        "name": "Petugas demo"
+      },
+      "cancelledAt": null,
+      "cancelledBy": null,
+      "cancelReason": null
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "total": 1
+  }
+}

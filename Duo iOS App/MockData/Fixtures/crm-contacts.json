@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000020",
+      "name": "Layanan pelanggan Bintaro",
+      "phone": "+62 000-0000-0000",
+      "defaultMessage": "Halo, saya ingin bertanya tentang Klinik Bintaro.",
+      "clinic": {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "Bintaro"
+      },
+      "isActive": true,
+      "sort": 0,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    }
+  ]
+}

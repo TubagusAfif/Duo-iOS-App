@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000053",
+      "entryType": "redeem",
+      "direction": "out",
+      "points": 60,
+      "remainingPoints": null,
+      "amount": 6000,
+      "expiresOn": null,
+      "lotDate": null,
+      "invoice": {
+        "id": "00000000-0000-4000-8000-000000000063",
+        "paymentCode": "INV-KMNG-2610-0044"
+      },
+      "clinic": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Kemang"
+      },
+      "note": null,
+      "date": "2026-10-20",
+      "createdAt": "2026-10-20T04:00:00Z",
+      "createdBy": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000052",
+      "entryType": "earn",
+      "direction": "in",
+      "points": 250,
+      "remainingPoints": 190,
+      "amount": 2500000,
+      "expiresOn": "2027-09-12",
+      "lotDate": null,
+      "invoice": {
+        "id": "00000000-0000-4000-8000-000000000062",
+        "paymentCode": "INV-KMNG-2609-0030"
+      },
+      "clinic": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Kemang"
+      },
+      "note": null,
+      "date": "2026-09-12",
+      "createdAt": "2026-09-12T04:00:00.000Z",
+      "createdBy": null
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "total": 2
+  }
+}

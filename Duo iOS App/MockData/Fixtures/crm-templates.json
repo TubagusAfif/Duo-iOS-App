@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "kind": "GIFT_CLAIMED",
+      "title": "Hadiah berhasil diklaim",
+      "body": "Halo {name}, {patient} telah menukar {points} poin dengan {gift}. Selamat menikmati!",
+      "isEnabled": true,
+      "isCustomised": false,
+      "defaultTitle": "Hadiah berhasil diklaim",
+      "defaultBody": "Halo {name}, {patient} telah menukar {points} poin dengan {gift}. Selamat menikmati!",
+      "placeholders": [
+        "{name}",
+        "{patient}",
+        "{gift}",
+        "{points}"
+      ],
+      "updatedAt": null
+    }
+  ]
+}

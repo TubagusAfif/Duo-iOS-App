@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000022",
+      "name": "Emas",
+      "minPoints": 500,
+      "description": null,
+      "sort": 0,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000021",
+      "name": "Perak",
+      "minPoints": 100,
+      "description": null,
+      "sort": 1,
+      "createdAt": "2026-11-12T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "patientId": "00000000-0000-4000-8000-000000000004",
+    "balance": 190,
+    "balanceValue": 19000,
+    "totalEarned": 250,
+    "totalRedeemed": 60,
+    "totalExpired": 0,
+    "totalRedeemedValue": 6000,
+    "firstEarnedOn": "2026-09-12",
+    "lastExpiredOn": null,
+    "expiringSoon": null,
+    "activeProgram": {
+      "id": "00000000-0000-4000-8000-000000000051",
+      "name": "Poin Senyum Sehat",
+      "spendPerPoint": 10000,
+      "pointValue": 100,
+      "activePeriod": 12,
+      "periodType": "MONTH"
+    }
+  }
+}
