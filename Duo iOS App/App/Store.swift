@@ -53,7 +53,7 @@ func localDate(_ date: Date, _ pattern: String) -> String {
     return f.string(from: date)
 }
 func rupiah(_ n: Int) -> String { "Rp " + n.formatted(.number.locale(Locale(identifier: "id_ID"))) }
-enum Page: Hashable { case appointment(UUID), browse, content(UUID), support, points, gifts, gift(UUID), ledger, claims, visit(UUID), invoice(UUID), inbox, notice(UUID), family, referral, privacy, branch(String) }
+enum Page: Hashable { case branchSupport(String), member(UUID), appointment(UUID), browse, content(UUID), support, points, gifts, gift(UUID), ledger, claims, visit(UUID), invoice(UUID), inbox, notice(UUID), family, referral, privacy, branch(String) }
 enum Sheet: String, Identifiable { case profiles, booking, signIn, link, add, popup; var id: Self { self } }
 @MainActor @Observable final class Store {
     var data = try? Fixtures()
@@ -77,6 +77,8 @@ enum Sheet: String, Identifiable { case profiles, booking, signIn, link, add, po
     var accountEmail = "dewi@example.com"
     var maskedEmail: String { String(accountEmail.prefix(1)) + "•••@example.com" }
     var appointmentToOpen: UUID?
+    var homeDestination: Page?
+    var bookingClinic = PortalDemo.kemang.id
     var calendar: Calendar { var value = Calendar(identifier: .gregorian); value.timeZone = jakarta; return value }
     func slots(clinic: UUID, day: Date) -> [Date] {
         guard linked, loyalty, [PortalDemo.kemang.id, PortalDemo.bintaro.id].contains(clinic),

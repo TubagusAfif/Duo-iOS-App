@@ -1,97 +1,216 @@
 import SwiftUI
+
 struct Detail: View {
-    @Environment(Store.self) var s
+    @Environment(Store.self) private var store
     let page: Page
-    @State private var confirm = false
-    @State private var scope = ""
-    @State private var contact: CRMContactDTO?
-    @State private var preview = false
+
     var body: some View {
-        List { content }
-            .alert("Batalkan janji ini?",isPresented:$confirm) { Button("Kembali",role:.cancel) {}; Button("Batalkan janji",role:.destructive) { if case let .appointment(id) = page { s.change(id,.cancelled) } } }
-            .sheet(item:$contact) { c in NavigationStack { Form { Text(c.clinic?.name ?? s.company); Text("+62 •••• "+String(c.phone.suffix(3))); Text(c.defaultMessage ?? "Halo, saya ingin bertanya."); if preview { Label("Pratinjau WhatsApp · Pesan belum dikirim",systemImage:"bubble.left") } else { Button("Hubungi via WhatsApp") { preview = true } } }.navigationTitle(c.name).toolbar { Button("Tutup") { contact = nil } } } }
-    }
-    @ViewBuilder var content: some View {
         switch page {
         case .appointment(let id):
-            if let r = s.own.first(where:{ $0.id == id }) {
-                Section { Text(s.profile?.name ?? ""); VisitCard(r:r)
-                    if let note = s.notes[id], !note.isEmpty { LabeledContent("Keluhan",value:note) }; if case .pending = r.status(at:s.now) { Text("Klinik akan mengonfirmasi jadwal Anda.") }
-                    if case let .rejected(reason) = r.status { Text(reason) }
-                    if r.canCancel(at:s.now) { Button("Batalkan janji",role:.destructive) { confirm = true } }
-                    else if s.open(r) { NavigationLink("Hubungi klinik untuk membatalkan janji ini",value:Page.support) }
-                }.navigationTitle("Detail janji")
-                #if DEBUG
-                if case .pending = r.status(at:s.now) { Section("Simulasi klinik") { Button("Terima permintaan") { s.change(id,.accepted(.confirmed)); s.notices.insert(.init(id:UUID(),profileID:s.selected,title:"Reservasi dikonfirmasi",body:"Klinik telah mengonfirmasi jadwal Anda.",createdAt:s.now,readAt:nil,destination:.reservation(id)),at:0) }; Button("Tolak permintaan") { s.change(id,.rejected(reason:"Dokter tidak tersedia pada waktu ini.")) } } }
-                #endif
+            if let visit = store.own.first(where: { $0.id == id }) {
+                AppointmentDetail(visit: visit)
+            } else {
+                unavailable
             }
-        case .browse:
-            Browse().navigationTitle("Jelajahi klinik")
+        case .browse: Browse()
+        case .branch(let name): BranchDetail(name: name)
+        case .support: Support()
+        case .branchSupport(let name): Support(scope: name)
         case .content(let id):
-            if let c = s.visible.first(where:{ $0.id == id }) {
-                Section { Image(systemName:c.type == .video ? "play.rectangle" : "book.pages").font(.largeTitle); Text(c.summary ?? c.title)
-                    if let price = c.priceFrom { Text(c.priceTo.map { rupiah(price)+" – "+rupiah($0) } ?? "Mulai "+rupiah(price)) }
-                    if let p = c.promo, p.isActive, (p.startDate ?? "") <= localDate(s.now,"yyyy-MM-dd"), (p.endDate ?? "9999") >= localDate(s.now,"yyyy-MM-dd") { Text(p.code ?? p.name); Text([p.startDate,p.endDate].compactMap{$0}.joined(separator:" – ")) }
-                    NavigationLink("Hubungi klinik",value:Page.support)
-                }.navigationTitle(c.title)
+            if let item = store.visible.first(where: { $0.id == id }) {
+                ClinicStory(item: item)
+            } else {
+                unavailable
             }
-        case .branch(let name):
-            Section { Text(s.company); if s.loyalty { Text(name == "Kemang" ? PortalDemo.sari.name : PortalDemo.maya.name); Text("Dokter gigi umum"); Text("Senin–Jumat · 09.00–17.00 WIB") }; NavigationLink("Hubungi klinik",value:Page.support) }.navigationTitle(name)
-        case .support:
-            Section { Picker("Cabang",selection:$scope) { Text("Semua klinik").tag(""); if s.loyalty { Text("Kemang").tag("Kemang"); Text("Bintaro").tag("Bintaro") } }
-                let rows = (s.data?.contacts ?? []).filter { s.loyalty && $0.isActive && ($0.clinic == nil || $0.clinic?.id == (scope == "Kemang" ? PortalDemo.kemang.id : PortalDemo.bintaro.id) && !scope.isEmpty) }
-                if rows.isEmpty { Text("Belum ada kontak untuk pilihan ini.") }
-                ForEach(rows) { c in Button(c.name) { preview = false; contact = c } }
-            }.navigationTitle("Hubungi klinik")
-        case .points: Points()
-        case .gifts,.gift,.ledger,.claims: reward
+        case .points, .gifts, .gift, .ledger, .claims:
+            if store.linked && store.loyalty { RewardsDestination(page: page) } else { unavailable }
         case .visit(let id):
-            if let v = s.visit, v.id == id { Section { Text(s.profile?.name ?? ""); Text(civilDate(v.visitDate)); Text(branch(v.clinicID)); Text(doctor(v.doctorID)) }.navigationTitle("Detail kunjungan"); Section("Perawatan") { ForEach(v.treatments) { t in LabeledContent(t.name,value:t.toothNumber.map { "Gigi "+$0 } ?? "") } } }
+            if let visit = store.visit, visit.id == id { VisitDetail(visit: visit) } else { unavailable }
         case .invoice(let id):
-            if let i = s.invoice, i.id == id { Section { Text(i.number); Text(s.profile?.name ?? ""); Text(civilDate(i.issuedOn)); Text(i.remaining == 0 ? "Lunas" : i.paid == 0 ? "Belum dibayar" : "Dibayar sebagian") }.navigationTitle("Detail tagihan"); Section("Rincian") { ForEach(i.lines) { l in LabeledContent(l.title,value:rupiah(l.amount)) }; if i.discount > 0 { LabeledContent("Diskon",value:rupiah(i.discount)) }; LabeledContent("Total",value:rupiah(i.total)) }; Section("Pembayaran") { ForEach(i.payments) { p in LabeledContent(p.method+" · "+civilDate(p.date),value:rupiah(p.amount)) }; LabeledContent("Sisa tagihan",value:rupiah(i.remaining)) } }
-        case .inbox: inbox
+            if let bill = store.invoice, bill.id == id { InvoiceDetail(bill: bill) } else { unavailable }
+        case .inbox: Inbox()
         case .notice(let id):
-            if s.signed, let n = s.notices.first(where:{ $0.id == id }) {
-                Section { Text(n.title).font(.headline); Text(n.body); Text(localDate(n.createdAt,"dd MMM yyyy")) }.navigationTitle("Notifikasi").onAppear { if let i = s.notices.firstIndex(where: { $0.id == id }) { s.notices[i].readAt = s.now } }
-                if case let .reservation(rid) = n.destination, let r = s.records.first(where:{$0.id == rid}), let p = s.profiles.first(where:{$0.id == r.profileID && $0.linkedPatientID != nil}) {
-                    if s.selected == p.id { NavigationLink("Lihat janji",value:Page.appointment(rid)) } else { Button("Lihat janji "+p.name) { s.choose(p.id); s.appointmentToOpen = rid; s.tab = 1 } }
-                }
-                if case let .gift(gid) = n.destination, s.claimed { NavigationLink("Lihat hadiah",value:Page.gift(gid)) }
+            if store.signed, let notice = store.notices.first(where: { $0.id == id }) {
+                NoticeDetail(notice: notice)
+            } else {
+                unavailable
             }
         case .family: Family()
-        case .privacy: Section { Text("Data demo hanya digunakan di perangkat ini. Gunakan identitas fiktif untuk simulasi.") }.navigationTitle("Privasi")
-        case .referral: Section { Text("DEWI25").font(.title.bold()); Button("Salin kode") { UIPasteboard.general.string = "DEWI25" }; Text("Poin diberikan setelah teman menghubungkan profil sendiri dan melunasi tagihan pertama."); Text("Status: Menunggu") }.navigationTitle("Ajak teman")
-        }
-    }
-    @ViewBuilder var inbox: some View {
-        if s.signed { Section { if s.notices.isEmpty { Text("Belum ada notifikasi") } else {
-            Button("Tandai semua dibaca") { for i in s.notices.indices { s.notices[i].readAt = s.now } }
-            ForEach(s.notices) { n in NavigationLink(value:Page.notice(n.id)) { VStack(alignment:.leading) { Label(n.title,systemImage:n.readAt == nil ? "envelope.badge" : "envelope.open"); Text(n.body).font(.subheadline); Text(localDate(n.createdAt,"dd MMM yyyy")).font(.caption) }.accessibilityValue(n.readAt == nil ? "Belum dibaca" : "Dibaca") } }
-        } }.navigationTitle("Notifikasi") }
-    }
-    @ViewBuilder var reward: some View {
-        if s.linked && s.loyalty {
-            switch page {
-            case .gifts: Section { ForEach((s.data?.gifts ?? []).filter(\.isActive)) { g in NavigationLink(value:Page.gift(g.id)) { Label(g.name+" · \(g.pointCost) poin"+(g.stock == 0 ? " · Stok habis" : ""),systemImage:"gift") } } }.navigationTitle("Hadiah")
-            case .gift(let id): if let g = s.data?.gifts.first(where:{$0.id == id && $0.isActive}) { Section { Image(systemName:"gift.fill").font(.largeTitle); Text(g.description ?? g.name); Text("\(g.pointCost) poin"); Text(g.stock == 0 ? "Stok habis" : "Stok tersedia: \(g.stock - (s.claimed && s.data?.claims.first?.gift.id == id ? 1 : 0))"); if g.pointCost > s.balance { Text("Kurang \(g.pointCost-s.balance) poin") }; Text("Tunjukkan hadiah ini kepada petugas klinik") }.navigationTitle(g.name) }
-            case .ledger: Section { if s.claimed { LabeledContent("Klaim hadiah · 17 Nov 2026",value:"−150") }; if s.isDewi { ForEach(s.data?.ledger ?? []) { e in LabeledContent(e.note ?? e.date,value:(e.direction == .incoming ? "+" : "−")+String(e.points)); Text(civilDate(e.date)).font(.caption) } } else if s.lifetime > 0 { LabeledContent("Tagihan lunas · 28 Agu 2026",value:"+25") } else { Text("Belum ada aktivitas") } }.navigationTitle("Aktivitas poin")
-            default: Section { if s.claimed { ForEach((s.data?.claims ?? []).filter{$0.patient.id == s.profile?.linkedPatientID}) { c in Text(c.gift.name); Text("\(c.qty) buah · \(c.totalPoints) poin · "+c.clinic.name); Text(c.status == .claimed ? "Diklaim" : "Dibatalkan") } } else { Text("Belum ada klaim") } }.navigationTitle("Riwayat klaim")
+        case .member(let id):
+            if store.signed, let member = store.profiles.first(where: { $0.id == id }) {
+                MemberDetail(member: member)
+            } else {
+                unavailable
             }
+        case .privacy:
+            Deck {
+                Heading(title: "Data di perangkat ini", context: store.company)
+                Text("Gunakan identitas fiktif untuk simulasi. Data demo hanya digunakan di perangkat ini.")
+                Divider()
+                Label("Profil keluarga", systemImage: "person.2").font(.headline)
+                Text("Periksa profil aktif sebelum membuat janji atau melihat riwayat.")
+                Label("Penghapusan akun", systemImage: "trash").font(.headline)
+                Text(
+                    "Menghapus akun demo juga menghapus profil dari demo. Rekam pasien tetap tersimpan di klinik."
+                )
+            }.navigationTitle("Privasi")
+        case .referral:
+            Deck {
+                Heading(title: "Kode undangan", context: store.company)
+                CopyCode(code: "DEWI25")
+                Status(value: "Menunggu")
+                Text(
+                    "Poin diberikan setelah teman menghubungkan profil sendiri dan melunasi tagihan pertama.")
+                ShareLink(item: "Gunakan kode undangan DEWI25 di " + store.company) {
+                    Label("Bagikan kode", systemImage: "square.and.arrow.up").primaryAction()
+                }
+            }.navigationTitle("Ajak teman")
         }
+    }
+
+    private var unavailable: some View {
+        EmptyState(title: "Data tidak tersedia untuk profil ini", icon: "doc.questionmark")
     }
 }
-struct Browse: View {
-    @Environment(Store.self) var s
-    @State private var query = ""
+
+struct AppointmentDetail: View {
+    @Environment(Store.self) private var store
+    @State private var confirming = false
+    let visit: PortalReservation
+
     var body: some View {
-        ForEach(["Promo","Artikel & video","Layanan","Klinik & dokter"],id:\.self) { group in
-            Section(group) {
-                ForEach(s.visible.filter { c in
-                    let category = switch c.type { case .promo: "Promo"; case .article,.video: "Artikel & video"; case .service: "Layanan"; default: "Klinik & dokter" }
-                    return category == group && (query.isEmpty || c.title.localizedCaseInsensitiveContains(query))
-                }) { c in NavigationLink(c.title,value:Page.content(c.id)) }
-                if group == "Klinik & dokter" { ForEach(s.loyalty ? ["Kemang","Bintaro"] : [s.company],id:\.self) { b in if query.isEmpty || b.localizedCaseInsensitiveContains(query) { NavigationLink(b,value:Page.branch(b)) } } }
+        let date = visit.slot.startsAt
+        let status = visit.status(at: store.now)
+        Deck {
+            Heading(title: localDate(date, "EEEE, d MMMM yyyy"), context: store.profile?.name)
+            VStack(alignment: .leading, spacing: 16) {
+                AdaptiveRow {
+                    Text(localDate(date, "HH.mm") + " WIB").font(ClinicStyle.heading).monospacedDigit()
+                    Spacer(minLength: 0)
+                    Status(value: status.label).foregroundStyle(ClinicStyle.accent)
+                }
+                Divider()
+                DentistHeader(id: visit.slot.doctorID, clinic: visit.slot.clinicID)
+            }.panel()
+            if let note = store.notes[visit.id], !note.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Keluhan").font(.headline)
+                    Text(note)
+                }
             }
-        }.searchable(text:$query,prompt:"Cari layanan atau klinik")
+            if case .pending = status { Text("Klinik akan mengonfirmasi jadwal Anda.") }
+            if case .rejected(let reason) = status { Text(reason) }
+            RouteRow(
+                title: "Informasi cabang", icon: "mappin.and.ellipse",
+                page: .branch(branch(visit.slot.clinicID)))
+            if visit.canCancel(at: store.now) {
+                Button("Batalkan janji", role: .destructive) { confirming = true }.frame(minHeight: 44)
+            } else if store.open(visit) {
+                RouteRow(title: "Hubungi klinik untuk membatalkan janji ini", icon: "message", page: .support)
+            } else {
+                BookButton(clinic: visit.slot.clinicID)
+            }
+            #if DEBUG
+                if case .pending = status {
+                    DisclosureGroup("Simulasi klinik") {
+                        Button("Terima permintaan") {
+                            store.change(visit.id, .accepted(.confirmed))
+                            store.notices.insert(
+                                .init(
+                                    id: UUID(), profileID: store.selected, title: "Reservasi dikonfirmasi",
+                                    body: "Klinik telah mengonfirmasi jadwal Anda.", createdAt: store.now,
+                                    readAt: nil, destination: .reservation(visit.id)), at: 0)
+                        }.frame(minHeight: 44)
+                        Button("Tolak permintaan") {
+                            store.change(visit.id, .rejected(reason: "Dokter tidak tersedia pada waktu ini."))
+                        }.frame(minHeight: 44)
+                    }
+                }
+            #endif
+        }.navigationTitle("Detail janji")
+            .alert("Batalkan janji ini?", isPresented: $confirming) {
+                Button("Kembali", role: .cancel) {}
+                Button("Batalkan janji", role: .destructive) {
+                    store.change(visit.id, .cancelled)
+                    store.success = false
+                }
+            } message: {
+                Text(doctor(visit.slot.doctorID) + " · " + localDate(date, "d MMM yyyy, HH.mm") + " WIB")
+            }
+    }
+}
+
+struct Inbox: View {
+    @Environment(Store.self) private var store
+    @State private var onlyUnread = false
+
+    var body: some View {
+        let rows = store.notices.filter { !onlyUnread || $0.readAt == nil }
+        Deck {
+            Toggle("Belum dibaca (\(store.unread))", isOn: $onlyUnread)
+            if rows.isEmpty {
+                EmptyState(
+                    title: onlyUnread ? "Semua sudah dibaca" : "Belum ada notifikasi", icon: "envelope.open")
+            }
+            ForEach(rows) { notice in
+                RouteRow(
+                    title: notice.title, icon: notice.readAt == nil ? "envelope.badge" : "envelope.open",
+                    page: .notice(notice.id), detail: localDate(notice.createdAt, "d MMM yyyy · HH.mm")
+                )
+                .accessibilityValue(notice.readAt == nil ? "Belum dibaca" : "Dibaca")
+                Divider()
+            }
+            if store.unread > 0 {
+                Button("Tandai semua dibaca") {
+                    for index in store.notices.indices where store.notices[index].readAt == nil {
+                        store.notices[index].readAt = store.now
+                    }
+                }.frame(minHeight: 44)
+            }
+        }.navigationTitle("Notifikasi")
+    }
+}
+
+struct NoticeDetail: View {
+    @Environment(Store.self) private var store
+    let notice: PortalNotice
+    var body: some View {
+        Deck {
+            Heading(title: notice.title, context: localDate(notice.createdAt, "d MMMM yyyy · HH.mm") + " WIB")
+            Text(notice.body).lineSpacing(4)
+            Divider()
+            switch notice.destination {
+            case .reservation(let id):
+                if let record = store.records.first(where: { $0.id == id }),
+                    let member = store.profiles.first(where: {
+                        $0.id == record.profileID && $0.linkedPatientID != nil
+                    })
+                {
+                    if store.selected == member.id {
+                        RouteRow(title: "Lihat janji", icon: "calendar", page: .appointment(id))
+                    } else {
+                        Button("Lihat janji " + member.name) {
+                            store.choose(member.id)
+                            store.appointmentToOpen = id
+                            store.tab = 1
+                        }.frame(minHeight: 44)
+                    }
+                } else {
+                    Text("Janji tidak tersedia.")
+                }
+            case .gift(let id):
+                if store.claimed {
+                    RouteRow(title: "Lihat hadiah", icon: "gift", page: .gift(id))
+                } else {
+                    Button("Pilih profil penerima") { store.sheet = .profiles }
+                }
+            case nil:
+                RouteRow(title: "Jelajahi klinik", icon: "building.2", page: .browse)
+            }
+        }.navigationTitle("Notifikasi").onAppear {
+            if let index = store.notices.firstIndex(where: { $0.id == notice.id && $0.readAt == nil }) {
+                store.notices[index].readAt = store.now
+            }
+        }
     }
 }
